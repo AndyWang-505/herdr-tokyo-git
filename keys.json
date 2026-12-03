@@ -1,0 +1,6 @@
+{
+  "global": {
+    "cmd-g": "tokyo-git.lazygit",
+    "cmd-r": "tokyo-git.review"
+  }
+}

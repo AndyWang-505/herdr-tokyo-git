@@ -1,0 +1,12 @@
+Tokyo Git for Herdr
+Copyright 2026 AndyWang505
+
+This product is licensed under the Apache License, Version 2.0, and includes
+work from the project below.
+
+mods/tokyo-git/tokyonight_moon.yml is the Tokyo Night Moon lazygit theme from
+tokyonight.nvim by Folke Lemaitre (https://github.com/folke/tokyonight.nvim),
+licensed under the Apache License, Version 2.0.
+
+extras/review/install.sh downloads lazy.nvim, diffview.nvim, tokyonight.nvim and
+nvim-web-devicons when it runs; they are not part of this repository.

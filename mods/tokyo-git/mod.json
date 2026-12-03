@@ -1,0 +1,18 @@
+{
+  "place": "none",
+  "palette": [
+    {
+      "title": "lazygit",
+      "command": "tokyo-git.lazygit",
+      "words": "git"
+    },
+    {
+      "title": "Review branch",
+      "command": "tokyo-git.review",
+      "words": "diff diffview nvim"
+    }
+  ],
+  "settings": {
+    "review_command": ""
+  }
+}
