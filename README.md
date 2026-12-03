@@ -4,6 +4,8 @@ Git and branch review popups for [Herdr](https://herdr.dev), in Tokyo Night Moon
 
 ![Tokyo Git](preview.png)
 
+**Needs:** `git`, and `lazygit` for `cmd-g`. The optional branch review needs Neovim 0.10 or later.
+
 ## What it does
 
 - **Git and Review buttons**, and the keys `cmd-g` and `cmd-r`.
@@ -16,10 +18,23 @@ Git and branch review popups for [Herdr](https://herdr.dev), in Tokyo Night Moon
 
 Ask the agent in Herdr: “add https://github.com/AndyWang505/herdr-tokyo-git”. It copies `mods/tokyo-git`, merges `keys.json` and adds the buttons to your layout.
 
-By hand:
+Or by hand:
 
-1. Copy `mods/tokyo-git` into `~/.config/herdr-app/mods/` and merge `keys.json` into your own.
-2. Add a block for the buttons to your layout. In Tokyo Night Glass, put it in the `tab-bar` row after `tabs`; in another layout, at the right end of its tab bar or any top row:
+1. Copy the mod:
+
+   ```sh
+   git clone https://github.com/AndyWang505/herdr-tokyo-git
+   cp -R herdr-tokyo-git/mods/tokyo-git ~/.config/herdr-app/mods/
+   ```
+
+2. Add these to the `"global"` section of `~/.config/herdr-app/keys.json`:
+
+   ```json
+   "cmd-g": "tokyo-git.lazygit",
+   "cmd-r": "tokyo-git.review"
+   ```
+
+3. Add the buttons to your layout, `~/.config/herdr-app/layouts/<your layout>.json`. In Tokyo Night Glass, add this to the `children` of the `tab-bar` row, after `tabs`; in another layout, at the right end of its tab bar or in any top row. Herdr applies it when you save:
 
    ```json
    { "id": "tokyo-git-buttons", "type": "block", "size": { "px": 136 }, "window_drag": true,
@@ -28,13 +43,11 @@ By hand:
 
    `cmd-g` and `cmd-r` only work while the buttons are in the layout.
 
-It needs `git`, and `lazygit` for `cmd-g`.
-
 ## Branch review (`cmd-r`)
 
 `cmd-r` opens what the current branch changed since it forked from its base, in Neovim with [diffview](https://github.com/sindrets/diffview.nvim): `1` the branch diff, `2` the uncommitted changes, `3` the branch's commits. Files open read-only; `<space>ge` allows editing. When other worktrees of the repo have changes, a list asks which one to review, and quitting Neovim returns to it.
 
-It's optional. To install it:
+It's optional. To install it, from the cloned repo:
 
 ```sh
 extras/review/install.sh
