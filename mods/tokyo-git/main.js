@@ -5,7 +5,7 @@ import { focused, panes, spaces, terminals, agents, hc, exec, readTextFile, home
 
 // close: the keys that quit the program, which closes its popup.
 const TOOLS = {
-  lazygit: { label: "Git", icon: "mods/changes/changes.svg", close: ["q"] },
+  lazygit: { label: "Git", icon: "mods/workspace-chrome/git-branch.svg", close: ["q"] },
   review: { label: "Review", icon: "mods/workspace-chrome/git-compare.svg", close: ["esc", ":qa"] },
 };
 const LABEL = "tokyo-git=1";

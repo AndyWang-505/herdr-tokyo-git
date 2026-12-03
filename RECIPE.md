@@ -23,7 +23,7 @@ Two small buttons at the right end of the tab bar, Git and Review, that open laz
 - One mod, `tokyo-git`, `place: "none"`, three roles by `props`: `buttons` (listens for `lazygit` and `review` from `nextCommand()`), `title` (the popup's title bar), `pick` (the chooser).
 - Herdr functions: `focused`, `panes`, `spaces`, `terminals`, `agents`, `exec`, `hc` (`run`, `get`, `kill`, `ls`), `readTextFile`, `openOverlay`, `closeOverlay`, `notify`, `shared` (`space.colors`).
 - Programs: `git`, `lazygit`; for review, Neovim with diffview, `fzf` and `gh` (see `extras/review`).
-- Icons from the shipped `changes` and `workspace-chrome` mods.
+- Icons from the shipped `workspace-chrome` mod: `git-branch` for Git (Herdr's Changes button uses the `changes` icon) and `git-compare` for Review.
 
 ## Watch out
 
