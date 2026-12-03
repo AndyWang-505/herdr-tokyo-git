@@ -172,9 +172,12 @@ export default class RepoPopup extends View {
     await hc(["kill", address]).catch(() => {});
   }
 
-  pick(p, r) {
+  // Closing this chooser cancels its pending work, so it stays open until the popup is up.
+  async pick(p, r) {
+    if (this.picking) return;
+    this.picking = true;
+    await launch(p.tool, r.root, r.on).catch((e) => notify({ title: `${TOOLS[p.tool].label} didn't start`, body: e?.message ?? String(e), level: "error" }));
     closeOverlay(p.overlay);
-    launch(p.tool, r.root, r.on).catch((e) => notify({ title: `${TOOLS[p.tool].label} didn't start`, body: e?.message ?? String(e), level: "error" }));
   }
 
   // Repo chooser when the focused terminal isn't in a git folder: the repos the spaces work in.
